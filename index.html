@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skyline International Airport – Operations</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--surf:#fff;--ink:#16202b;--mut:#5d6b7a;--line:#d5dbe2;--nav:#1d2b3a;--navink:#e9eef3;--sign:#ffc20e;--signink:#1d1500;--ok:#177a4b;--okbg:#dff3e8;--warn:#9a5b00;--warnbg:#fff0cf;--bad:#b3261e;--badbg:#fde3e1;--info:#1b5fa8;--infobg:#dcebfa;--board:#18232f;--boardink:#ffd24a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101820;--surf:#18232f;--ink:#e8edf2;--mut:#93a1b0;--line:#2b3a4a;--nav:#0b1118;--okbg:#12382a;--ok:#5fd39b;--warnbg:#41300a;--warn:#ffc65c;--badbg:#431a17;--bad:#ff8f87;--infobg:#142e4a;--info:#86bff5;--board:#0b1118}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101820;--surf:#18232f;--ink:#e8edf2;--mut:#93a1b0;--line:#2b3a4a;--nav:#0b1118;--okbg:#12382a;--ok:#5fd39b;--warnbg:#41300a;--warn:#ffc65c;--badbg:#431a17;--bad:#ff8f87;--infobg:#142e4a;--info:#86bff5;--board:#0b1118}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif;margin:0;font-weight:600}
+header{background:var(--nav);color:var(--navink);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:var(--sign);color:var(--signink);font:700 22px 'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif;padding:2px 10px;border-radius:4px}
+.brand h1{font-size:24px;letter-spacing:.3px}
+.clock{font:600 28px 'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif;text-align:right;line-height:1}
+.clock small{display:block;font:400 12px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#9fb0c1;margin-top:3px}
+nav{background:var(--nav);display:flex;gap:4px;padding:0 20px;overflow-x:auto;border-top:1px solid #ffffff1a}
+nav button{background:none;border:0;color:#9fb0c1;font:600 17px 'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif;padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;border-color:var(--sign)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.kpi b{display:block;font:600 34px/1 'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.kpi span{color:var(--mut);font-size:13px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:20px}
+.panel h2{font-size:22px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.board{background:var(--board);color:var(--boardink);border-radius:6px;padding:6px 16px 12px;margin-bottom:20px;overflow-x:auto}
+.board h2{color:#fff;padding:10px 0 6px;font-size:24px}
+.board table{color:var(--boardink);font-family:'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:500}
+.board th{color:#8fa3b6;font-size:14px;border-color:#ffffff22}
+.board td{border-color:#ffffff14}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.on-time,.free,.open,.landed,.departed,.boarding{background:var(--okbg);color:var(--ok)}
+.delayed,.scheduled,.busy,.limited,.arriving{background:var(--warnbg);color:var(--warn)}
+.cancelled,.closed,.occupied,.full,.crowded{background:var(--badbg);color:var(--bad)}
+.board .tag{font-size:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input,select,button.act{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:var(--surf);color:var(--ink)}
+button.act{cursor:pointer;font-weight:600}
+button.pri{background:var(--sign);border-color:var(--sign);color:var(--signink)}
+button.act:hover{filter:brightness(.95)}
+.term{margin-bottom:18px}
+.term h3{font-size:20px;margin-bottom:8px}
+.gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.gate{border:1px solid var(--line);border-radius:5px;padding:8px;cursor:pointer;text-align:left;background:var(--surf);color:var(--ink);font:inherit}
+.gate b{font:600 20px 'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif;display:block}
+.gate small{display:block;color:var(--mut);min-height:18px}
+.gate.free{border-left:5px solid var(--ok)}.gate.occupied{border-left:5px solid var(--warn)}.gate.closed{border-left:5px solid var(--bad)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.bar i.m{background:#e0a100}.bar i.h{background:var(--bad)}
+.lot{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lot h3{font-size:20px}.lot p{margin:0;color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+ul.log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+ul.log li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+ul.log time{color:var(--mut);margin-right:8px;font-variant-numeric:tabular-nums}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end}
+form.add label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+.hidden{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">SKY</span><h1>Skyline International Airport · Operations</h1></div>
+  <div style="display:flex;gap:18px;align-items:center">
+    <button class="act" id="theme" aria-label="Switch light or dark theme">Theme</button>
+    <div class="clock"><span id="time">--:--:--</span><small id="date"></small></div>
+  </div>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main id="main"></main>
+
+<script>
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const toMin=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+
+const S={
+ tab:'overview',
+ filter:{type:'all',status:'all',q:''},
+ flights:[
+  ['SK101','Mumbai','Departure','06:30','T1','A1','On Time'],
+  ['SK214','Delhi','Departure','07:15','T1','A3','Boarding'],
+  ['AI506','Dubai','Departure','08:40','T2','B2','Delayed'],
+  ['EK524','Dubai','Arrival','09:05','T2','B4','Arriving'],
+  ['SK330','Bengaluru','Departure','10:10','T1','A5','Scheduled'],
+  ['LH764','Frankfurt','Departure','11:25','T2','B1','Scheduled'],
+  ['SK418','Chennai','Arrival','12:00','T1','A2','On Time'],
+  ['BA276','London','Arrival','13:45','T2','B3','Delayed'],
+  ['SQ423','Singapore','Departure','15:20','T2','B6','Scheduled'],
+  ['SK622','Kolkata','Departure','17:05','T1','A4','Cancelled'],
+  ['QR541','Doha','Arrival','19:30','T3','C1','Scheduled'],
+  ['SK905','Goa','Departure','21:10','T3','C2','Scheduled']
+ ].map(f=>({no:f[0],city:f[1],type:f[2],time:f[3],term:f[4],gate:f[5],status:f[6]})),
+ gates:{},
+ parking:[
+  {id:'P1',name:'Short-term (T1)',cap:400,used:342,rate:'₹60 / hr'},
+  {id:'P2',name:'Short-term (T2)',cap:350,used:196,rate:'₹60 / hr'},
+  {id:'P3',name:'Long-term',cap:1200,used:610,rate:'₹400 / day'},
+  {id:'P4',name:'Premium valet',cap:80,used:79,rate:'₹900 / day'}
+ ],
+ exits:[
+  {n:'Exit 1 – T1 Arrivals',s:'Open'},{n:'Exit 2 – T1 Departures',s:'Open'},
+  {n:'Exit 3 – T2 Arrivals',s:'Crowded'},{n:'Exit 4 – T2 Departures',s:'Open'},
+  {n:'Exit 5 – T3 Main',s:'Open'},{n:'Exit 6 – Cargo gate',s:'Closed'},
+  {n:'Exit 7 – Taxi & bus bay',s:'Open'},{n:'Emergency exit E1–E8',s:'Open'}
+ ],
+ security:[{n:'T1 Checkpoint',w:12},{n:'T2 Checkpoint',w:27},{n:'T3 Checkpoint',w:6},{n:'Immigration',w:18}],
+ log:[]
+};
+['A','B','C'].forEach((l,i)=>{for(let g=1;g<=(l==='C'?3:6);g++)S.gates[l+g]={term:'T'+(i+1),state:'free'}});
+const slug=s=>s.toLowerCase().replace(/\s+/g,'-');
+const tag=s=>`<span class="tag ${slug(s)}">${s}</span>`;
+function log(m){const d=new Date();S.log.unshift(pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+'|'+m);S.log=S.log.slice(0,40)}
+function syncGates(){Object.values(S.gates).forEach(g=>{if(g.state!=='closed')g.state='free';g.flight=''});
+ S.flights.forEach(f=>{const g=S.gates[f.gate];if(!g)return;g.flight=f.no;if(g.state!=='closed'&&['Boarding','Arriving'].includes(f.status))g.state='occupied'})}
+
+const TABS=[['overview','Overview'],['flights','Flights'],['terminals','Terminals & gates'],['parking','Parking'],['exits','Exits & security']];
+$('#tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}">${t[1]}</button>`).join('');
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;render()}};
+
+function boardRows(list){return list.map(f=>`<tr><td>${f.time}</td><td>${f.no}</td><td>${f.city}</td><td>${f.term} / ${f.gate}</td><td>${tag(f.status)}</td></tr>`).join('')}
+function kpis(){
+ const d=S.flights.filter(f=>f.status==='Delayed').length,c=S.flights.filter(f=>f.status==='Cancelled').length;
+ const gu=Object.values(S.gates),free=S.parking.reduce((a,p)=>a+p.cap-p.used,0),op=S.exits.filter(e=>e.s!=='Closed').length;
+ return `<div class="kpis"><div class="kpi"><b>${S.flights.length}</b><span>Flights today</span></div><div class="kpi"><b>${d}</b><span>Delayed</span></div><div class="kpi"><b>${c}</b><span>Cancelled</span></div><div class="kpi"><b>${gu.filter(g=>g.state==='occupied').length}/${gu.length}</b><span>Gates in use</span></div><div class="kpi"><b>${free}</b><span>Parking spaces free</span></div><div class="kpi"><b>${op}/${S.exits.length}</b><span>Exits open</span></div></div>`}
+
+function vOverview(){
+ const n=nowMin(),up=S.flights.filter(f=>f.type==='Departure'&&toMin(f.time)>=n-30).slice(0,6);
+ return kpis()+`<div class="board"><h2>Departures</h2><table><thead><tr><th>Time</th><th>Flight</th><th>Destination</th><th>Terminal / Gate</th><th>Status</th></tr></thead><tbody>${boardRows(up.length?up:S.flights.filter(f=>f.type==='Departure').slice(-5))}</tbody></table></div>
+ <div class="grid2"><div class="panel"><h2>Parking</h2>${S.parking.map(p=>{const pc=Math.round(p.used/p.cap*100);return `<div>${p.name} <b>${pc}%</b> full<div class="bar"><i class="${pc>90?'h':pc>70?'m':''}" style="width:${pc}%"></i></div></div>`}).join('')}</div>
+ <div class="panel"><h2>Activity log</h2><ul class="log">${S.log.length?S.log.slice(0,8).map(l=>{const[a,b]=l.split('|');return `<li><time>${a}</time>${b}</li>`}).join(''):'<li>No activity yet. Change a flight, gate or exit to see it here.</li>'}</ul></div></div>`}
+
+function vFlights(){
+ const F=S.filter,list=S.flights.filter(f=>(F.type==='all'||f.type===F.type)&&(F.status==='all'||f.status===F.status)&&(!F.q||(f.no+f.city).toLowerCase().includes(F.q.toLowerCase())));
+ const st=['Scheduled','On Time','Boarding','Departed','Arriving','Landed','Delayed','Cancelled'];
+ const opt=(arr,v)=>arr.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('');
+ return `<div class="panel"><h2>Flight status</h2><div class="toolbar">
+ <input id="q" placeholder="Search flight or city" value="${F.q}" aria-label="Search flights">
+ <select id="ft" aria-label="Flight type"><option value="all">All types</option><option ${F.type==='Departure'?'selected':''}>Departure</option><option ${F.type==='Arrival'?'selected':''}>Arrival</option></select>
+ <select id="fs" aria-label="Status filter"><option value="all">All statuses</option>${opt(st,F.status)}</select></div>
+ <div class="scroll"><table><thead><tr><th>Flight</th><th>City</th><th>Type</th><th>Time</th><th>Term.</th><th>Gate</th><th>Status</th><th>Update</th><th></th></tr></thead><tbody>
+ ${list.map(f=>`<tr><td><b>${f.no}</b></td><td>${f.city}</td><td>${f.type}</td><td>${f.time}</td><td>${f.term}</td><td>${f.gate}</td><td>${tag(f.status)}</td><td><select data-st="${f.no}" aria-label="Set status for ${f.no}">${opt(st,f.status)}</select></td><td><button class="act" data-del="${f.no}">Remove</button></td></tr>`).join('')||'<tr><td colspan="9">No flights match. Clear the filters to see all flights.</td></tr>'}
+ </tbody></table></div></div>
+ <div class="panel"><h2>Add a flight</h2><form class="add" id="addf">
+ <label>Flight no.<input name="no" required maxlength="6" placeholder="SK777"></label>
+ <label>City<input name="city" required placeholder="Pune"></label>
+ <label>Type<select name="type"><option>Departure</option><option>Arrival</option></select></label>
+ <label>Time<input name="time" type="time" required></label>
+ <label>Gate<select name="gate">${Object.keys(S.gates).map(g=>`<option>${g}</option>`).join('')}</select></label>
+ <button class="act pri" type="submit">Add flight</button></form></div>`}
+
+function vTerminals(){
+ return ['T1','T2','T3'].map(t=>{const gs=Object.entries(S.gates).filter(([,g])=>g.term===t),u=gs.filter(([,g])=>g.state==='occupied').length;
+ return `<div class="panel term"><h3>Terminal ${t.slice(1)} · ${u} of ${gs.length} gates in use</h3><div class="gates">${gs.map(([id,g])=>`<button class="gate ${g.state}" data-g="${id}" aria-label="Gate ${id}, ${g.state}. Activate to change."><b>${id}</b><small>${g.flight||'No flight'}</small>${tag(g.state==='free'?'Free':g.state==='occupied'?'Occupied':'Closed')}</button>`).join('')}</div></div>`}).join('')+'<p style="color:var(--mut)">Select a gate to open or close it. Gates show as occupied while a flight is boarding or arriving.</p>'}
+
+function vParking(){
+ return `<div class="grid2">${S.parking.map(p=>{const pc=Math.round(p.used/p.cap*100),fr=p.cap-p.used;
+ return `<div class="panel"><div class="lot"><div><h3>${p.name}</h3><p>${p.rate}</p></div>${tag(fr===0?'Full':pc>85?'Limited':'Open')}</div>
+ <div class="bar"><i class="${pc>90?'h':pc>70?'m':''}" style="width:${pc}%"></i></div>
+ <b>${fr}</b> free of ${p.cap} spaces (${pc}% full)
+ <div class="row"><button class="act" data-pin="${p.id}" ${fr===0?'disabled':''}>Vehicle in</button><button class="act" data-pout="${p.id}" ${p.used===0?'disabled':''}>Vehicle out</button></div></div>`}).join('')}</div>`}
+
+function vExits(){
+ return `<div class="grid2"><div class="panel"><h2>Exits</h2><table style="min-width:0"><tbody>${S.exits.map((e,i)=>`<tr><td>${e.n}</td><td>${tag(e.s)}</td><td><button class="act" data-ex="${i}">${e.s==='Closed'?'Open':'Close'}</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="panel"><h2>Security wait times</h2>${S.security.map(s=>`<div>${s.n} <b>${s.w} min</b><div class="bar"><i class="${s.w>25?'h':s.w>15?'m':''}" style="width:${Math.min(100,s.w*2.5)}%"></i></div></div>`).join('')}</div></div>
+ <div class="panel"><h2>Activity log</h2><ul class="log">${S.log.length?S.log.map(l=>{const[a,b]=l.split('|');return `<li><time>${a}</time>${b}</li>`}).join(''):'<li>No activity yet.</li>'}</ul></div>`}
+
+function render(){
+ syncGates();
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
+ const v={overview:vOverview,flights:vFlights,terminals:vTerminals,parking:vParking,exits:vExits}[S.tab];
+ const keep=document.activeElement&&document.activeElement.id==='q';
+ $('#main').innerHTML=v();
+ if(keep){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+ if(location.hash.slice(1)!==S.tab)history.replaceState(null,'','#'+S.tab);
+}
+
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.filter.q=e.target.value;render()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='ft'){S.filter.type=t.value;render()}
+ if(t.id==='fs'){S.filter.status=t.value;render()}
+ if(t.dataset.st){const f=S.flights.find(x=>x.no===t.dataset.st);f.status=t.value;log(`Flight ${f.no} to ${f.city} set to ${t.value}`);render()}});
+document.addEventListener('click',e=>{const d=e.target.closest('[data-g],[data-pin],[data-pout],[data-ex],[data-del]');if(!d)return;
+ if(d.dataset.g){const g=S.gates[d.dataset.g];g.state=g.state==='closed'?'free':'closed';log(`Gate ${d.dataset.g} ${g.state==='closed'?'closed':'reopened'}`)}
+ if(d.dataset.pin){const p=S.parking.find(x=>x.id===d.dataset.pin);if(p.used<p.cap)p.used++;log(`Vehicle entered ${p.name}`)}
+ if(d.dataset.pout){const p=S.parking.find(x=>x.id===d.dataset.pout);if(p.used>0)p.used--;log(`Vehicle left ${p.name}`)}
+ if(d.dataset.ex){const x=S.exits[+d.dataset.ex];x.s=x.s==='Closed'?'Open':'Closed';log(`${x.n} ${x.s==='Closed'?'closed':'opened'}`)}
+ if(d.dataset.del){S.flights=S.flights.filter(f=>f.no!==d.dataset.del);log(`Flight ${d.dataset.del} removed`)}
+ render()});
+document.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventDefault();
+ const v=Object.fromEntries(new FormData(e.target));
+ S.flights.push({no:v.no.toUpperCase(),city:v.city,type:v.type,time:v.time,term:S.gates[v.gate].term,gate:v.gate,status:'Scheduled'});
+ S.flights.sort((a,b)=>a.time.localeCompare(b.time));log(`Flight ${v.no.toUpperCase()} to ${v.city} added`);render()});
+
+$('#theme').onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).colorScheme==='dark';r.dataset.theme=dark?'light':'dark'};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==S.tab){S.tab=h;render()}});
+function tick(){const d=new Date();$('#time').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());$('#date').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+setInterval(tick,1000);tick();
+// Simulated live activity: parking flow and security queues drift every few seconds
+setInterval(()=>{
+ const p=S.parking[Math.floor(Math.random()*3)];p.used=Math.max(0,Math.min(p.cap,p.used+(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*3))));
+ S.security.forEach(s=>s.w=Math.max(3,Math.min(40,s.w+Math.round(Math.random()*6-3))));
+ if(!document.activeElement||!/INPUT|SELECT/.test(document.activeElement.tagName))render();
+},5000);
+const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))S.tab=h;
+log('Operations console started');render();
+</script>
+</body>
+</html>

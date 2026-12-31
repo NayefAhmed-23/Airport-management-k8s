@@ -47,7 +47,13 @@ flowchart TB
 
 ## Prerequisites
 
-You need Git, Docker, kubectl and kind. These commands are for Ubuntu on x86_64.
+You need Git, Docker, kubectl and kind. For any operating system, follow the official guides:
+
+- [Install Docker](https://docs.docker.com/get-started/get-docker/)
+- [Install kubectl](https://kubernetes.io/docs/tasks/tools/)
+- [Install kind](https://kind.sigs.k8s.io/docs/user/quick-start/)
+
+The commands below are a quick option for Ubuntu on x86_64.
 
 **Git and Docker**
 
@@ -58,7 +64,11 @@ sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
 ```
 
-Log out and log back in so the group change applies.
+Refresh your group membership so you can run Docker without `sudo` (or log out and log back in):
+
+```bash
+newgrp docker
+```
 
 **kubectl**
 
